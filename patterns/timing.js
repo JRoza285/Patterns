@@ -20,6 +20,13 @@ export function isSongInPlaylist(playlist, song) {
  */
 export function isAllEven(numbers) {
   // TODO
+    if (!Array.isArray(numbers)) return undefined;
+  for (const num of numbers) {
+    if (num % 2 !== 0) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /**
@@ -33,4 +40,7 @@ export function isAllEven(numbers) {
  */
 export function haveEnoughFood(backpack, people) {
   // TODO
+    if (people === 0) return true;
+  const foodCount = backpack.filter(item => item.category === "food").length;
+  return foodCount >= people;
 }

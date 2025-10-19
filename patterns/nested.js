@@ -37,6 +37,17 @@ export function makeBoard(rows, cols) {
  */
 export function makeTriangle(size) {
   // TODO
+    if(typeof size !== "number") return null;
+  if (size <= 0) return [];
+  const triangle = [];
+  for (let i = 1; i <= size; i++) {
+    const row = ["-"];
+    for (let j = 1; j <= i; j++) {
+      row.push(j);
+    }
+    triangle.push(row);
+  }
+  return triangle;
 }
 
 /**
@@ -47,4 +58,13 @@ export function makeTriangle(size) {
  */
 export function countLetter(words, letter) {
   // TODO
+    if (typeof letter !== "string") return 0;
+  if (!Array.isArray(words) || words.length === 0) return 0;
+  let count = 0;
+  for (const item of words) {
+    if (item === letter) {
+      count++;
+    }
+  }
+  return count;
 }
